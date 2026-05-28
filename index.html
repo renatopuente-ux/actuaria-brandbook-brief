@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief de Brandbook — Actuaria Consultores</title>
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #12131a;
+    --card: #1a1d2e;
+    --card-hover: #1f2338;
+    --border: #2a2f4a;
+    --navy: #151f47;
+    --indigo: #4c64d9;
+    --indigo-light: #6b7ff0;
+    --indigo-dim: rgba(76,100,217,0.15);
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,15,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .header-brand { display: flex; align-items: center; gap: 12px; }
+  .header-logo {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--indigo), #7c3aed);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff; letter-spacing: -0.5px;
+  }
+  .header-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .header-sub { font-size: 12px; color: var(--muted); }
+  .progress-wrap { flex: 1; max-width: 400px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .progress-bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--indigo), var(--indigo-light)); border-radius: 99px; transition: width 0.4s ease; }
+  .btn-save {
+    padding: 8px 20px; border-radius: var(--radius-sm);
+    background: var(--indigo); color: #fff; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 600; transition: background 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-save:hover { background: var(--indigo-light); }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center; padding: 64px 32px 48px;
+    background: linear-gradient(180deg, rgba(76,100,217,0.08) 0%, transparent 100%);
+  }
+  .hero-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 99px;
+    background: var(--indigo-dim); border: 1px solid rgba(76,100,217,0.3);
+    font-size: 12px; font-weight: 600; color: var(--indigo-light); margin-bottom: 16px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.1; margin-bottom: 12px; }
+  .hero h1 span { color: var(--indigo-light); }
+  .hero p { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
+  .hero-meta { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-item .num { font-size: 28px; font-weight: 800; color: var(--indigo-light); }
+  .hero-meta-item .lbl { font-size: 12px; color: var(--muted); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 48px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 20px 28px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-num {
+    width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+    background: var(--indigo-dim); border: 1px solid rgba(76,100,217,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--indigo-light);
+  }
+  .section-info h2 { font-size: 16px; font-weight: 700; }
+  .section-info p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .section-body { padding: 28px; background: var(--surface); display: flex; flex-direction: column; gap: 28px; }
+
+  /* ── FIELD ── */
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field-label {
+    font-size: 13px; font-weight: 600; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .field-label .required { color: var(--indigo-light); }
+  .field-hint { font-size: 12px; color: var(--muted); }
+  input[type="text"], input[type="email"], input[type="url"], input[type="date"], input[type="number"], textarea, select {
+    width: 100%; padding: 12px 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    color: var(--text); font-size: 14px; font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="url"]:focus,
+  input[type="date"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+    border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-dim);
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  select { cursor: pointer; }
+  select option { background: var(--card); }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* ── RADIO GROUP ── */
+  .radio-group, .check-group { display: flex; flex-direction: column; gap: 10px; }
+  .radio-group.horizontal, .check-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  .radio-option, .check-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    background: var(--card); border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.15s; user-select: none;
+  }
+  .radio-option:hover, .check-option:hover { border-color: var(--indigo); background: var(--card-hover); }
+  .radio-option input, .check-option input { accent-color: var(--indigo); width: 16px; height: 16px; cursor: pointer; }
+  .radio-option.selected, .check-option.selected {
+    border-color: var(--indigo); background: var(--indigo-dim);
+  }
+  .radio-option label, .check-option label { cursor: pointer; font-size: 14px; flex: 1; }
+  .radio-option .desc, .check-option .desc { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+
+  /* ── CARDS SELECCIONABLES (arquetipos) ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .archetype-card {
+    padding: 16px 14px; border-radius: var(--radius-sm);
+    background: var(--card); border: 2px solid var(--border);
+    cursor: pointer; transition: all 0.15s; text-align: center; user-select: none;
+  }
+  .archetype-card:hover { border-color: var(--indigo); background: var(--card-hover); }
+  .archetype-card.selected { border-color: var(--indigo); background: var(--indigo-dim); }
+  .archetype-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .archetype-card .name { font-size: 13px; font-weight: 700; }
+  .archetype-card .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .archetype-card input { display: none; }
+
+  /* ── SWITCH ── */
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .switch-info .switch-label { font-size: 14px; font-weight: 500; }
+  .switch-info .switch-hint { font-size: 12px; color: var(--muted); }
+  .toggle { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: var(--border); border-radius: 99px; cursor: pointer; transition: 0.2s; }
+  .slider:before { content: ''; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  input:checked + .slider { background: var(--indigo); }
+  input:checked + .slider:before { transform: translateX(20px); }
+
+  /* ── RANGE SLIDER ── */
+  .range-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  input[type="range"] { width: 100%; accent-color: var(--indigo); cursor: pointer; height: 4px; }
+  .range-val { text-align: center; font-size: 13px; font-weight: 600; color: var(--indigo-light); }
+
+  /* ── COLOR ROW ── */
+  .color-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .color-row input[type="color"] { width: 40px; height: 40px; border: none; background: none; cursor: pointer; padding: 0; border-radius: 6px; }
+  .color-row input[type="text"] { flex: 1; }
+  .color-row .color-label { font-size: 13px; font-weight: 500; min-width: 100px; }
+
+  /* ── TAG INPUT ── */
+  .tag-container { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); min-height: 52px; cursor: text; }
+  .tag-container:focus-within { border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-dim); }
+  .tag { display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--indigo-dim); border: 1px solid rgba(76,100,217,0.3); border-radius: 99px; font-size: 13px; color: var(--indigo-light); }
+  .tag button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+  .tag button:hover { color: var(--danger); }
+  .tag-input { border: none; background: none; color: var(--text); font-size: 13px; outline: none; min-width: 120px; flex: 1; }
+
+  /* ── SLIDER SCALE ── */
+  .scale-group { display: flex; flex-direction: column; gap: 16px; }
+  .scale-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+  .scale-item-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .scale-pole { font-size: 13px; font-weight: 600; }
+  .scale-pole.left { color: var(--muted); }
+  .scale-pole.right { color: var(--indigo-light); }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); }
+
+  /* ── FOOTER ── */
+  .form-footer { text-align: center; padding: 40px 24px; }
+  .btn-export {
+    padding: 16px 48px; border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--indigo), #7c3aed);
+    color: #fff; border: none; cursor: pointer;
+    font-size: 16px; font-weight: 700; transition: opacity 0.2s;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-export:hover { opacity: 0.9; }
+  .footer-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+  /* ── SAVED TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    padding: 12px 20px; border-radius: var(--radius-sm);
+    background: var(--success); color: #000; font-size: 13px; font-weight: 600;
+    opacity: 0; transform: translateY(8px); transition: all 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-brand">
+    <div class="header-logo">AC</div>
+    <div>
+      <div class="header-title">Actuaria Consultores</div>
+      <div class="header-sub">Brief de Brandbook</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progreso</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="fill" style="width:0%"></div></div>
+  </div>
+  <button class="btn-save" onclick="saveProgress()">
+    <span>💾</span> Guardar
+  </button>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Brandbook Brief 2026</div>
+  <h1>Construyamos la identidad<br>de <span>Actuaria Consultores</span></h1>
+  <p>Este cuestionario reúne toda la información necesaria para desarrollar el brandbook oficial. Responde con la mayor precisión posible — no hay respuestas incorrectas.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="num">13</div><div class="lbl">Secciones</div></div>
+    <div class="hero-meta-item"><div class="num">80+</div><div class="lbl">Preguntas</div></div>
+    <div class="hero-meta-item"><div class="num">~45</div><div class="lbl">Minutos estimados</div></div>
+  </div>
+</div>
+
+<div class="container">
+<form id="brief-form">
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 1 — CONTEXTO GENERAL
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <h2>Contexto General</h2>
+      <p>Información básica de la empresa</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Nombre oficial de la empresa <span class="required">*</span></label>
+        <input type="text" name="nombre_empresa" placeholder="Actuaria Consultores S.A.">
+      </div>
+      <div class="field">
+        <label class="field-label">Año de fundación</label>
+        <input type="number" name="anio_fundacion" placeholder="1990" min="1900" max="2026">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Descripción de la empresa en una sola frase <span class="required">*</span></label>
+      <div class="field-hint">Ej: "Carfix es la plataforma digital que conecta a conductores con los mejores mecánicos del país."</div>
+      <textarea name="descripcion_frase" rows="2" placeholder="Actuaria Consultores es..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿En qué países / regiones opera actualmente?</label>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="paises" value="Ecuador"> <label>Ecuador</label></label>
+        <label class="check-option"><input type="checkbox" name="paises" value="Colombia"> <label>Colombia</label></label>
+        <label class="check-option"><input type="checkbox" name="paises" value="Mexico"> <label>México</label></label>
+        <label class="check-option"><input type="checkbox" name="paises" value="Peru"> <label>Perú</label></label>
+        <label class="check-option"><input type="checkbox" name="paises" value="Chile"> <label>Chile</label></label>
+        <label class="check-option"><input type="checkbox" name="paises" value="Argentina"> <label>Argentina</label></label>
+        <label class="check-option"><input type="checkbox" name="paises" value="LATAM"> <label>Toda LATAM</label></label>
+      </div>
+      <input type="text" name="paises_otros" placeholder="Otros países o regiones..." style="margin-top:10px">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tamaño de la empresa</label>
+      <div class="radio-group horizontal">
+        <label class="radio-option"><input type="radio" name="tamano_empresa" value="1-10"> <label>1–10 personas</label></label>
+        <label class="radio-option"><input type="radio" name="tamano_empresa" value="11-50"> <label>11–50 personas</label></label>
+        <label class="radio-option"><input type="radio" name="tamano_empresa" value="51-200"> <label>51–200 personas</label></label>
+        <label class="radio-option"><input type="radio" name="tamano_empresa" value="200+"> <label>200+ personas</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿A quién le vende Actuaria? <span class="required">*</span></label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="mercado" value="B2B"> <label>B2B — Empresas e instituciones</label></label>
+        <label class="radio-option"><input type="radio" name="mercado" value="B2C"> <label>B2C — Personas naturales</label></label>
+        <label class="radio-option"><input type="radio" name="mercado" value="B2G"> <label>B2G — Gobierno</label></label>
+        <label class="radio-option"><input type="radio" name="mercado" value="Mixto"> <label>Mixto — Combinación de los anteriores</label></label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 2 — PROPÓSITO Y ESTRATEGIA
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <h2>Propósito & Estrategia</h2>
+      <p>El por qué de la empresa</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">Misión <span class="required">*</span></label>
+      <div class="field-hint">¿Para qué existe Actuaria? ¿Qué hace hoy por sus clientes?</div>
+      <textarea name="mision" rows="3" placeholder="Brindar soluciones actuariales..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Visión <span class="required">*</span></label>
+      <div class="field-hint">¿A dónde quiere llegar Actuaria en los próximos 5–10 años?</div>
+      <textarea name="vision" rows="3" placeholder="Ser la empresa líder en..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Historia de la empresa</label>
+      <div class="field-hint">Cuéntanos brevemente cómo nació Actuaria, sus hitos más importantes y su evolución.</div>
+      <textarea name="historia" rows="5" placeholder="Actuaria nació en..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Por qué existe Actuaria? (Propósito profundo)</label>
+      <div class="field-hint">Más allá del negocio — ¿cuál es el impacto que quieren generar en el mundo o en la industria?</div>
+      <textarea name="proposito" rows="3" placeholder="Existimos porque creemos que..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Claim o tagline actual</label>
+      <div class="field-hint">Si ya tienen uno, escríbelo. Si no, déjalo en blanco.</div>
+      <input type="text" name="tagline_actual" placeholder="Ej: Precisión que protege futuros">
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 3 — PRODUCTOS Y SERVICIOS
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-info">
+      <h2>Productos & Servicios</h2>
+      <p>Qué ofrece Actuaria al mercado</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">¿Cuáles productos/servicios incluirá el brandbook?</label>
+      <div class="check-group">
+        <label class="check-option"><input type="checkbox" name="productos" value="Actuaria Plus" checked> <label>Actuaria Plus — Cálculo en tiempo real: reservas, capital, primas</label></label>
+        <label class="check-option"><input type="checkbox" name="productos" value="Data Wave" checked> <label>Data Wave — Dashboards de analytics personalizados</label></label>
+        <label class="check-option"><input type="checkbox" name="productos" value="Data Analytics" checked> <label>Data Analytics — Modelos ML: deserción, liquidez, fraude</label></label>
+        <label class="check-option"><input type="checkbox" name="productos" value="Consultoria"> <label>Consultoría actuarial tradicional</label></label>
+        <label class="check-option"><input type="checkbox" name="productos" value="Capacitacion"> <label>Capacitación y formación</label></label>
+      </div>
+      <input type="text" name="productos_otros" placeholder="Otros productos o servicios..." style="margin-top:10px">
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Cuál es el producto estrella o principal? <span class="required">*</span></label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="producto_estrella" value="Actuaria Plus"> <label>Actuaria Plus</label></label>
+        <label class="radio-option"><input type="radio" name="producto_estrella" value="Data Wave"> <label>Data Wave</label></label>
+        <label class="radio-option"><input type="radio" name="producto_estrella" value="Data Analytics"> <label>Data Analytics</label></label>
+        <label class="radio-option"><input type="radio" name="producto_estrella" value="Consultoria"> <label>Consultoría</label></label>
+        <label class="radio-option"><input type="radio" name="producto_estrella" value="Todos"> <label>Todos por igual</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Propuesta de valor única (UVP)</label>
+      <div class="field-hint">¿Qué ofrece Actuaria que ningún competidor puede igualar?</div>
+      <textarea name="uvp" rows="3" placeholder="A diferencia de otras firmas, Actuaria..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Qué problema concreto resuelve Actuaria?</label>
+      <textarea name="problema_resuelto" rows="3" placeholder="Nuestros clientes llegaban con el problema de..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 4 — PÚBLICO OBJETIVO
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-info">
+      <h2>Público Objetivo</h2>
+      <p>A quién va dirigida la marca</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">¿En qué industrias están los clientes de Actuaria? <span class="required">*</span></label>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="industrias" value="Seguros"> <label>Seguros</label></label>
+        <label class="check-option"><input type="checkbox" name="industrias" value="Banca"> <label>Banca</label></label>
+        <label class="check-option"><input type="checkbox" name="industrias" value="Pensiones"> <label>Fondos de pensiones</label></label>
+        <label class="check-option"><input type="checkbox" name="industrias" value="Salud"> <label>Salud</label></label>
+        <label class="check-option"><input type="checkbox" name="industrias" value="Gobierno"> <label>Gobierno</label></label>
+        <label class="check-option"><input type="checkbox" name="industrias" value="Fintech"> <label>Fintech</label></label>
+        <label class="check-option"><input type="checkbox" name="industrias" value="Consultoria"> <label>Consultoría</label></label>
+      </div>
+      <input type="text" name="industrias_otras" placeholder="Otras industrias..." style="margin-top:10px">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tamaño típico de empresa cliente</label>
+      <div class="radio-group horizontal">
+        <label class="radio-option"><input type="radio" name="tamano_cliente" value="micro"> <label>Micro (&lt;10)</label></label>
+        <label class="radio-option"><input type="radio" name="tamano_cliente" value="pequena"> <label>Pequeña (10–50)</label></label>
+        <label class="radio-option"><input type="radio" name="tamano_cliente" value="mediana"> <label>Mediana (50–500)</label></label>
+        <label class="radio-option"><input type="radio" name="tamano_cliente" value="grande"> <label>Grande (500+)</label></label>
+        <label class="radio-option"><input type="radio" name="tamano_cliente" value="todos"> <label>Todos los tamaños</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Quién toma la decisión de compra? (cargo o perfil)</label>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="decisor" value="CEO"> <label>CEO / Director General</label></label>
+        <label class="check-option"><input type="checkbox" name="decisor" value="CFO"> <label>CFO / Director Financiero</label></label>
+        <label class="check-option"><input type="checkbox" name="decisor" value="Actuario"> <label>Actuario / Director Técnico</label></label>
+        <label class="check-option"><input type="checkbox" name="decisor" value="CTO"> <label>CTO / Director de Tecnología</label></label>
+        <label class="check-option"><input type="checkbox" name="decisor" value="Riesgos"> <label>Director de Riesgos</label></label>
+        <label class="check-option"><input type="checkbox" name="decisor" value="Cumplimiento"> <label>Cumplimiento / Compliance</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Descripción del cliente ideal (buyer persona)</label>
+      <div class="field-hint">Edad aproximada, perfil profesional, motivaciones, frustraciones, herramientas que usa hoy.</div>
+      <textarea name="buyer_persona" rows="5" placeholder="Nuestro cliente ideal es..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Qué hace el cliente antes de encontrar a Actuaria?</label>
+      <div class="field-hint">¿Qué solución provisional o inferior usaba? ¿Qué le frustraba?</div>
+      <textarea name="antes_actuaria" rows="3" placeholder="Antes de conocernos, el cliente usaba Excel / otras firmas / procesos manuales..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 5 — COMPETENCIA Y POSICIONAMIENTO
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-info">
+      <h2>Competencia & Posicionamiento</h2>
+      <p>Dónde está Actuaria en el mercado</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">Principales competidores directos</label>
+      <div class="field-hint">Empresas que ofrecen servicios similares en tu mercado.</div>
+      <textarea name="competidores_directos" rows="3" placeholder="Firma X, Plataforma Y, Consultora Z..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Competidores indirectos o sustitutos</label>
+      <div class="field-hint">Soluciones alternativas que el cliente podría usar en lugar de Actuaria (ej. Excel, procesos internos, consultores freelance).</div>
+      <textarea name="competidores_indirectos" rows="2" placeholder="Excel, procesos manuales internos, consultores independientes..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Cuáles son los 3 diferenciadores clave de Actuaria vs la competencia?</label>
+      <div class="grid-2">
+        <input type="text" name="diferenciador_1" placeholder="Diferenciador 1">
+        <input type="text" name="diferenciador_2" placeholder="Diferenciador 2">
+      </div>
+      <input type="text" name="diferenciador_3" placeholder="Diferenciador 3" style="margin-top:12px">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Posición deseada en el mercado</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="posicion" value="lider"> <label>Líder<span class="desc">La referencia #1 en el sector actuarial de LATAM</span></label></label>
+        <label class="radio-option"><input type="radio" name="posicion" value="especialista"> <label>Especialista<span class="desc">El mejor en un nicho específico (seguros, pensiones, etc.)</span></label></label>
+        <label class="radio-option"><input type="radio" name="posicion" value="innovador"> <label>Innovador<span class="desc">La empresa que está redefiniendo cómo se hace actuaría</span></label></label>
+        <label class="radio-option"><input type="radio" name="posicion" value="confiable"> <label>El más confiable<span class="desc">La opción segura que nunca falla</span></label></label>
+        <label class="radio-option"><input type="radio" name="posicion" value="accesible"> <label>El más accesible<span class="desc">Excelencia a precios justos</span></label></label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 6 — ARQUETIPOS Y PERSONALIDAD
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-info">
+      <h2>Arquetipos & Personalidad</h2>
+      <p>El carácter de la marca (selecciona máximo 2)</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">¿Con qué arquetipos se identifica Actuaria? <span class="required">*</span></label>
+      <div class="field-hint">Selecciona 1 o 2 que mejor representen el alma de la empresa.</div>
+      <div class="card-grid" id="archetype-grid">
+        <div class="archetype-card" data-val="El Sabio"><input type="checkbox" name="arquetipos" value="El Sabio"><div class="icon">🦉</div><div class="name">El Sabio</div><div class="sub">Conocimiento & Verdad</div></div>
+        <div class="archetype-card" data-val="El Héroe"><input type="checkbox" name="arquetipos" value="El Héroe"><div class="icon">⚔️</div><div class="name">El Héroe</div><div class="sub">Coraje & Dominio</div></div>
+        <div class="archetype-card" data-val="El Cuidador"><input type="checkbox" name="arquetipos" value="El Cuidador"><div class="icon">🛡️</div><div class="name">El Cuidador</div><div class="sub">Protección & Generosidad</div></div>
+        <div class="archetype-card" data-val="El Creador"><input type="checkbox" name="arquetipos" value="El Creador"><div class="icon">🎨</div><div class="name">El Creador</div><div class="sub">Innovación & Visión</div></div>
+        <div class="archetype-card" data-val="El Gobernante"><input type="checkbox" name="arquetipos" value="El Gobernante"><div class="icon">👑</div><div class="name">El Gobernante</div><div class="sub">Control & Liderazgo</div></div>
+        <div class="archetype-card" data-val="El Mago"><input type="checkbox" name="arquetipos" value="El Mago"><div class="icon">✨</div><div class="name">El Mago</div><div class="sub">Transformación & Poder</div></div>
+        <div class="archetype-card" data-val="El Explorador"><input type="checkbox" name="arquetipos" value="El Explorador"><div class="icon">🧭</div><div class="name">El Explorador</div><div class="sub">Libertad & Aventura</div></div>
+        <div class="archetype-card" data-val="El Inocente"><input type="checkbox" name="arquetipos" value="El Inocente"><div class="icon">☀️</div><div class="name">El Inocente</div><div class="sub">Bondad & Optimismo</div></div>
+        <div class="archetype-card" data-val="El Amante"><input type="checkbox" name="arquetipos" value="El Amante"><div class="icon">❤️</div><div class="name">El Amante</div><div class="sub">Pasión & Conexión</div></div>
+        <div class="archetype-card" data-val="El Bufón"><input type="checkbox" name="arquetipos" value="El Bufón"><div class="icon">🎭</div><div class="name">El Bufón</div><div class="sub">Diversión & Libertad</div></div>
+        <div class="archetype-card" data-val="El Hombre Corriente"><input type="checkbox" name="arquetipos" value="El Hombre Corriente"><div class="icon">🤝</div><div class="name">El Común</div><div class="sub">Pertenencia & Realismo</div></div>
+        <div class="archetype-card" data-val="El Forajido"><input type="checkbox" name="arquetipos" value="El Forajido"><div class="icon">🔥</div><div class="name">El Rebelde</div><div class="sub">Disrupción & Cambio</div></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Adjetivos que describen la personalidad de Actuaria</label>
+      <div class="field-hint">Selecciona todos los que apliquen.</div>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Experto"> <label>Experto</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Confiable"> <label>Confiable</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Innovador"> <label>Innovador</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Cercano"> <label>Cercano</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Riguroso"> <label>Riguroso</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Agil"> <label>Ágil</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Tecnologico"> <label>Tecnológico</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Humano"> <label>Humano</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Sofisticado"> <label>Sofisticado</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Accesible"> <label>Accesible</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Estrategico"> <label>Estratégico</label></label>
+        <label class="check-option"><input type="checkbox" name="personalidad" value="Transparente"> <label>Transparente</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Si Actuaria fuera una persona...</label>
+      <div class="field-hint">¿Cómo la describirías? Edad, profesión, forma de hablar, cómo viste, cómo toma decisiones.</div>
+      <textarea name="marca_persona" rows="4" placeholder="Actuaria sería una persona de 45 años, experta en su campo, que habla con precisión pero sin perder la calidez..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Qué NO es Actuaria? (anti-personalidad)</label>
+      <div class="field-hint">Adjetivos o comportamientos que Actuaria nunca debería proyectar.</div>
+      <textarea name="anti_personalidad" rows="2" placeholder="Actuaria nunca es fría, condescendiente, complicada..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 7 — TONO DE VOZ
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-info">
+      <h2>Tono de Voz</h2>
+      <p>Cómo habla Actuaria con el mundo</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">Posiciona el tono de voz de Actuaria en cada escala</label>
+      <div class="scale-group" id="scales">
+        <div class="scale-item">
+          <div class="scale-item-header">
+            <span class="scale-pole left">Formal</span>
+            <span class="scale-pole right">Cercano / Informal</span>
+          </div>
+          <input type="range" name="escala_formal" min="1" max="5" value="3" oninput="updateRangeLabel(this)">
+          <div class="range-val" id="label_escala_formal">3 / 5</div>
+        </div>
+        <div class="scale-item">
+          <div class="scale-item-header">
+            <span class="scale-pole left">Técnico</span>
+            <span class="scale-pole right">Accesible / Simple</span>
+          </div>
+          <input type="range" name="escala_tecnico" min="1" max="5" value="3" oninput="updateRangeLabel(this)">
+          <div class="range-val" id="label_escala_tecnico">3 / 5</div>
+        </div>
+        <div class="scale-item">
+          <div class="scale-item-header">
+            <span class="scale-pole left">Serio</span>
+            <span class="scale-pole right">Desenfadado</span>
+          </div>
+          <input type="range" name="escala_serio" min="1" max="5" value="3" oninput="updateRangeLabel(this)">
+          <div class="range-val" id="label_escala_serio">3 / 5</div>
+        </div>
+        <div class="scale-item">
+          <div class="scale-item-header">
+            <span class="scale-pole left">Conservador</span>
+            <span class="scale-pole right">Vanguardista</span>
+          </div>
+          <input type="range" name="escala_conservador" min="1" max="5" value="3" oninput="updateRangeLabel(this)">
+          <div class="range-val" id="label_escala_conservador">3 / 5</div>
+        </div>
+        <div class="scale-item">
+          <div class="scale-item-header">
+            <span class="scale-pole left">Directo / Conciso</span>
+            <span class="scale-pole right">Detallado / Profundo</span>
+          </div>
+          <input type="range" name="escala_directo" min="1" max="5" value="3" oninput="updateRangeLabel(this)">
+          <div class="range-val" id="label_escala_directo">3 / 5</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Palabras que SÍ usamos</label>
+        <div class="field-hint">Términos, frases o conceptos que deben estar presentes en la comunicación.</div>
+        <textarea name="palabras_si" rows="4" placeholder="Precisión, confianza, transformación, datos, decisiones informadas..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Palabras que NO usamos</label>
+        <div class="field-hint">Términos que Actuaria nunca usaría en su comunicación.</div>
+        <textarea name="palabras_no" rows="4" placeholder="Barato, básico, simple, aproximado..."></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿En qué canales se comunica principalmente Actuaria?</label>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="canales" value="LinkedIn"> <label>LinkedIn</label></label>
+        <label class="check-option"><input type="checkbox" name="canales" value="Email"> <label>Email / Newsletter</label></label>
+        <label class="check-option"><input type="checkbox" name="canales" value="Web"> <label>Sitio web</label></label>
+        <label class="check-option"><input type="checkbox" name="canales" value="WhatsApp"> <label>WhatsApp</label></label>
+        <label class="check-option"><input type="checkbox" name="canales" value="Instagram"> <label>Instagram</label></label>
+        <label class="check-option"><input type="checkbox" name="canales" value="YouTube"> <label>YouTube</label></label>
+        <label class="check-option"><input type="checkbox" name="canales" value="Eventos"> <label>Eventos / Congresos</label></label>
+        <label class="check-option"><input type="checkbox" name="canales" value="App"> <label>App / Plataforma</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Ejemplo de mensaje bien escrito (si tienen uno)</label>
+      <div class="field-hint">Un email, post o frase que sienta que "así habla Actuaria". Si no tienen, déjalo en blanco.</div>
+      <textarea name="mensaje_ejemplo" rows="3" placeholder="Pega aquí un ejemplo de comunicación que ya hayan producido..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 8 — VALORES
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-info">
+      <h2>Valores de Marca</h2>
+      <p>Los principios que guían cada decisión</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">Selecciona los valores que representan a Actuaria <span class="required">*</span></label>
+      <div class="field-hint">Selecciona entre 3 y 6 valores.</div>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="valores" value="Excelencia"> <label>Excelencia</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Precision"> <label>Precisión</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Confianza"> <label>Confianza</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Innovacion"> <label>Innovación</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Integridad"> <label>Integridad</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Compromiso"> <label>Compromiso</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Rigor"> <label>Rigor técnico</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Transparencia"> <label>Transparencia</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Colaboracion"> <label>Colaboración</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Impacto"> <label>Impacto</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Agilidad"> <label>Agilidad</label></label>
+        <label class="check-option"><input type="checkbox" name="valores" value="Sostenibilidad"> <label>Sostenibilidad</label></label>
+      </div>
+      <input type="text" name="valores_otros" placeholder="Otros valores..." style="margin-top:10px">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Describe los 3 valores más importantes con una frase cada uno</label>
+      <div class="field-hint">Ej: "Precisión: tomamos decisiones basadas en datos verificables, no en suposiciones."</div>
+      <textarea name="valores_descripcion" rows="6" placeholder="Valor 1: ...&#10;Valor 2: ...&#10;Valor 3: ..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 9 — PROMESA Y CLAIM
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-info">
+      <h2>Promesa & Claim</h2>
+      <p>El mensaje central que define a Actuaria</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">Promesa de marca</label>
+      <div class="field-hint">¿Qué le promete Actuaria a sus clientes? Debe ser verificable y diferenciadora.</div>
+      <textarea name="promesa" rows="3" placeholder="Quienes usan Actuaria saben que sus decisiones financieras están respaldadas por..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Claim deseado (tagline)</label>
+      <div class="field-hint">2 a 6 palabras que resumen la esencia de Actuaria. Puede haber varias opciones.</div>
+      <input type="text" name="claim_deseado" placeholder="Ej: Precisión que protege futuros">
+      <input type="text" name="claim_opcion2" placeholder="Opción alternativa 2..." style="margin-top:10px">
+      <input type="text" name="claim_opcion3" placeholder="Opción alternativa 3..." style="margin-top:10px">
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Qué palabras deben estar presentes en el claim?</label>
+      <input type="text" name="palabras_claim" placeholder="Ej: precisión, futuro, datos, confianza...">
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Qué emoción debe despertar el claim en el cliente?</label>
+      <div class="radio-group horizontal">
+        <label class="radio-option"><input type="radio" name="emocion_claim" value="confianza"> <label>Confianza</label></label>
+        <label class="radio-option"><input type="radio" name="emocion_claim" value="tranquilidad"> <label>Tranquilidad</label></label>
+        <label class="radio-option"><input type="radio" name="emocion_claim" value="aspiracion"> <label>Aspiración</label></label>
+        <label class="radio-option"><input type="radio" name="emocion_claim" value="seguridad"> <label>Seguridad</label></label>
+        <label class="radio-option"><input type="radio" name="emocion_claim" value="poder"> <label>Poder / Control</label></label>
+        <label class="radio-option"><input type="radio" name="emocion_claim" value="innovacion"> <label>Innovación</label></label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 10 — PILARES DE MARCA
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-info">
+      <h2>Pilares de Marca</h2>
+      <p>Los ejes estratégicos sobre los que se construye todo</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">Define los pilares estratégicos de Actuaria</label>
+      <div class="field-hint">Típicamente 3–5 pilares. Cada pilar es una dimensión clave de la marca (ej. Calidad Técnica, Experiencia Digital, Cercanía con el cliente).</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <input type="text" name="pilar_1" placeholder="Pilar 1 (nombre + descripción breve)">
+        <input type="text" name="pilar_2" placeholder="Pilar 2 (nombre + descripción breve)">
+        <input type="text" name="pilar_3" placeholder="Pilar 3 (nombre + descripción breve)">
+        <input type="text" name="pilar_4" placeholder="Pilar 4 (opcional)">
+        <input type="text" name="pilar_5" placeholder="Pilar 5 (opcional)">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Manifiesto de marca (opcional)</label>
+      <div class="field-hint">Un texto corto (5–10 líneas) que declare quién es Actuaria, en qué cree, y a qué se compromete. Puedes escribirlo en borrador y lo refinamos.</div>
+      <textarea name="manifiesto" rows="6" placeholder="Creemos que las decisiones financieras más importantes merecen la mayor precisión..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 11 — IDENTIDAD VISUAL ACTUAL
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-info">
+      <h2>Identidad Visual Actual</h2>
+      <p>Logo, colores, tipografía y materiales existentes</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="switch-row">
+      <div class="switch-info">
+        <div class="switch-label">¿Actuaria tiene logo actual?</div>
+        <div class="switch-hint">Si existe un logo vigente, independientemente de su calidad.</div>
+      </div>
+      <label class="toggle"><input type="checkbox" name="tiene_logo" id="toggle_logo" onchange="toggleSection('logo_detail', this.checked)"><span class="slider"></span></label>
+    </div>
+
+    <div id="logo_detail" style="display:none;flex-direction:column;gap:20px">
+      <div class="field">
+        <label class="field-label">¿Qué tan satisfecho estás con el logo actual?</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="satisfaccion_logo" value="muy_satisfecho"> <label>Muy satisfecho — Solo necesitamos documentarlo mejor</label></label>
+          <label class="radio-option"><input type="radio" name="satisfaccion_logo" value="satisfecho"> <label>Satisfecho — Pequeños ajustes estarían bien</label></label>
+          <label class="radio-option"><input type="radio" name="satisfaccion_logo" value="ajustes"> <label>Necesita ajustes importantes</label></label>
+          <label class="radio-option"><input type="radio" name="satisfaccion_logo" value="rediseno"> <label>Queremos un rediseño completo</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">¿Qué versiones del logo existen?</label>
+        <div class="check-group horizontal">
+          <label class="check-option"><input type="checkbox" name="versiones_logo" value="horizontal"> <label>Horizontal</label></label>
+          <label class="check-option"><input type="checkbox" name="versiones_logo" value="vertical"> <label>Vertical</label></label>
+          <label class="check-option"><input type="checkbox" name="versiones_logo" value="isotipo"> <label>Solo isotipo</label></label>
+          <label class="check-option"><input type="checkbox" name="versiones_logo" value="bn"> <label>Blanco y negro</label></label>
+          <label class="check-option"><input type="checkbox" name="versiones_logo" value="negativo"> <label>Negativo (sobre fondo oscuro)</label></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="switch-row">
+      <div class="switch-info">
+        <div class="switch-label">¿Tienen brandbook o guía de marca existente?</div>
+        <div class="switch-hint">Cualquier documento de lineamientos visuales previo.</div>
+      </div>
+      <label class="toggle"><input type="checkbox" name="tiene_brandbook_prev"><span class="slider"></span></label>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Colores actuales de la marca</label>
+      <div class="field-hint">Agrega los colores principales. Si no los conoces exactamente, aproxima.</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="color-row"><span class="color-label">Color principal</span><input type="color" name="color_principal_pick" value="#151f47" oninput="syncColor(this,'color_principal')"><input type="text" name="color_principal" value="#151f47" placeholder="#000000" oninput="syncColorFromText(this,'color_principal_pick')"></div>
+        <div class="color-row"><span class="color-label">Color secundario</span><input type="color" name="color_secundario_pick" value="#4c64d9" oninput="syncColor(this,'color_secundario')"><input type="text" name="color_secundario" value="#4c64d9" placeholder="#000000" oninput="syncColorFromText(this,'color_secundario_pick')"></div>
+        <div class="color-row"><span class="color-label">Color acento</span><input type="color" name="color_acento_pick" value="#ffffff" oninput="syncColor(this,'color_acento')"><input type="text" name="color_acento" value="#ffffff" placeholder="#000000" oninput="syncColorFromText(this,'color_acento_pick')"></div>
+        <div class="color-row"><span class="color-label">Color adicional</span><input type="color" name="color_extra_pick" value="#8892a4" oninput="syncColor(this,'color_extra')"><input type="text" name="color_extra" value="#8892a4" placeholder="#000000" oninput="syncColorFromText(this,'color_extra_pick')"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Están satisfechos con los colores actuales?</label>
+      <div class="radio-group horizontal">
+        <label class="radio-option"><input type="radio" name="satisfaccion_colores" value="si"> <label>Sí, mantenerlos</label></label>
+        <label class="radio-option"><input type="radio" name="satisfaccion_colores" value="ajustes"> <label>Ajustes menores</label></label>
+        <label class="radio-option"><input type="radio" name="satisfaccion_colores" value="cambio"> <label>Queremos cambio</label></label>
+        <label class="radio-option"><input type="radio" name="satisfaccion_colores" value="abierto"> <label>Abiertos a propuesta</label></label>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Tipografía principal actual</label>
+        <input type="text" name="tipografia_principal" placeholder="Ej: Nunito, Inter, Helvetica...">
+      </div>
+      <div class="field">
+        <label class="field-label">Tipografía secundaria actual</label>
+        <input type="text" name="tipografia_secundaria" placeholder="Ej: Bricolage Grotesque, Georgia...">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Están satisfechos con la tipografía?</label>
+      <div class="radio-group horizontal">
+        <label class="radio-option"><input type="radio" name="satisfaccion_tipo" value="si"> <label>Sí</label></label>
+        <label class="radio-option"><input type="radio" name="satisfaccion_tipo" value="ajustes"> <label>Ajustes</label></label>
+        <label class="radio-option"><input type="radio" name="satisfaccion_tipo" value="cambio"> <label>Cambio completo</label></label>
+        <label class="radio-option"><input type="radio" name="satisfaccion_tipo" value="abierto"> <label>Abiertos a propuesta</label></label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 12 — ESTILO VISUAL DESEADO
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-info">
+      <h2>Estilo Visual Deseado</h2>
+      <p>La dirección de arte y referentes de la nueva identidad</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">¿Qué palabras describen el estilo visual que buscan?</label>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="estilo" value="Minimalista"> <label>Minimalista</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Corporativo"> <label>Corporativo</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Tecnologico"> <label>Tecnológico</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Humano"> <label>Humano / Cálido</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Bold"> <label>Bold / Impactante</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Elegante"> <label>Elegante / Premium</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Dinamico"> <label>Dinámico / Energético</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Clasico"> <label>Clásico / Atemporal</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Moderno"> <label>Moderno / Fresco</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Oscuro"> <label>Dark / Oscuro</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Luminoso"> <label>Luminoso / Claro</label></label>
+        <label class="check-option"><input type="checkbox" name="estilo" value="Colorido"> <label>Colorido / Vivo</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Marcas que admira Actuaria (de cualquier industria)</label>
+      <div class="field-hint">Empresas cuya identidad visual o comunicación te parece un referente a seguir.</div>
+      <textarea name="marcas_admira" rows="3" placeholder="Apple, McKinsey, Stripe, Bloomberg..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Marcas del sector financiero/actuarial cuyo estilo les gusta</label>
+      <textarea name="marcas_sector" rows="2" placeholder="Swiss Re, Milliman, AON, Willis Towers Watson..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Marcas que NO les gustan (y por qué)</label>
+      <div class="field-hint">Esto ayuda a acotar el territorio visual que queremos evitar.</div>
+      <textarea name="marcas_no" rows="2" placeholder="Empresa X porque parece anticuada / agresiva / poco profesional..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Preferencias de fotografía</label>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="foto_estilo" value="personas_reales"> <label>Personas reales del equipo</label></label>
+        <label class="check-option"><input type="checkbox" name="foto_estilo" value="stock_premium"> <label>Stock premium de alta calidad</label></label>
+        <label class="check-option"><input type="checkbox" name="foto_estilo" value="abstracto"> <label>Abstracto / Conceptual</label></label>
+        <label class="check-option"><input type="checkbox" name="foto_estilo" value="datos_charts"> <label>Datos / Gráficas / Interfaces</label></label>
+        <label class="check-option"><input type="checkbox" name="foto_estilo" value="ilustracion"> <label>Ilustración / Gráfico vectorial</label></label>
+        <label class="check-option"><input type="checkbox" name="foto_estilo" value="sin_fotos"> <label>Preferir no usar fotos</label></label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 13 — APLICACIONES Y ALCANCE
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <div class="section-info">
+      <h2>Aplicaciones & Alcance</h2>
+      <p>Para qué medios y piezas necesitan el brandbook</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label class="field-label">¿En qué medios se aplicará la identidad? <span class="required">*</span></label>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="medios" value="web"> <label>Sitio web</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="app"> <label>App / Plataforma digital</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="rrss"> <label>Redes sociales</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="email"> <label>Email marketing</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="papeleria"> <label>Papelería (tarjetas, hojas)</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="presentaciones"> <label>Presentaciones / Pitchdeck</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="uniformes"> <label>Uniformes / Indumentaria</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="merchandising"> <label>Merchandising</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="eventos"> <label>Stands / Eventos</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="publicidad"> <label>Publicidad digital / Ads</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="video"> <label>Video / Animaciones</label></label>
+        <label class="check-option"><input type="checkbox" name="medios" value="documentos"> <label>Documentos / Reportes PDF</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Qué piezas son prioritarias en el brandbook?</label>
+      <div class="field-hint">Marca las que necesitas con mayor urgencia.</div>
+      <div class="check-group horizontal">
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="logo"> <label>Sistema de logo</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="colores"> <label>Paleta de colores</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="tipografia"> <label>Sistema tipográfico</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="iconografia"> <label>Iconografía</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="tarjetas"> <label>Tarjetas de presentación</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="plantillas_ppt"> <label>Plantilla PowerPoint</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="firma_email"> <label>Firma de email</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="plantillas_rrss"> <label>Plantillas RRSS</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="cobranding"> <label>Co-branding</label></label>
+        <label class="check-option"><input type="checkbox" name="piezas_prioritarias" value="motion"> <label>Motion / Animación</label></label>
+      </div>
+    </div>
+
+    <div class="switch-row">
+      <div class="switch-info">
+        <div class="switch-label">¿El brandbook incluirá lineamientos para los productos digitales (Actuaria Plus, Data Wave, etc.)?</div>
+        <div class="switch-hint">Colores, componentes UI, estilos de pantalla.</div>
+      </div>
+      <label class="toggle"><input type="checkbox" name="incluye_productos_digitales"><span class="slider"></span></label>
+    </div>
+
+    <div class="switch-row">
+      <div class="switch-info">
+        <div class="switch-label">¿Se necesitan lineamientos para co-branding con clientes o aliados?</div>
+        <div class="switch-hint">Reglas para cuando el logo de Actuaria aparece junto a otras marcas.</div>
+      </div>
+      <label class="toggle"><input type="checkbox" name="necesita_cobranding"><span class="slider"></span></label>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Hay alguna pieza específica urgente que debamos atender primero?</label>
+      <textarea name="pieza_urgente" rows="2" placeholder="Ej: necesitamos la plantilla de PowerPoint para una presentación el 15 de junio..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 14 — INFO DEL PROYECTO
+══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <div class="section-info">
+      <h2>Información del Proyecto</h2>
+      <p>Datos operativos y de entrega</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Persona responsable del proyecto <span class="required">*</span></label>
+        <input type="text" name="responsable" placeholder="Nombre completo">
+      </div>
+      <div class="field">
+        <label class="field-label">Cargo</label>
+        <input type="text" name="cargo_responsable" placeholder="Ej: Director de Producto">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label">Email de contacto <span class="required">*</span></label>
+        <input type="email" name="email_contacto" placeholder="nombre@actuaria.com">
+      </div>
+      <div class="field">
+        <label class="field-label">Fecha límite deseada</label>
+        <input type="date" name="fecha_limite">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Quiénes deben aprobar el brandbook?</label>
+      <div class="field-hint">Lista de personas y sus roles en el proceso de aprobación.</div>
+      <textarea name="aprobadores" rows="3" placeholder="CEO — aprobación final&#10;Directora de Marketing — revisión visual&#10;Director de Tecnología — validación digital"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿El brandbook es solo interno o también para agencias y proveedores externos?</label>
+      <div class="radio-group horizontal">
+        <label class="radio-option"><input type="radio" name="uso_brandbook" value="interno"> <label>Solo uso interno</label></label>
+        <label class="radio-option"><input type="radio" name="uso_brandbook" value="externo"> <label>También para externos</label></label>
+        <label class="radio-option"><input type="radio" name="uso_brandbook" value="ambos"> <label>Ambos</label></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">¿Algún comentario, restricción o información adicional relevante?</label>
+      <textarea name="comentarios" rows="4" placeholder="Cualquier cosa que debamos saber antes de empezar..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+</form>
+
+<!-- FOOTER -->
+<div class="form-footer">
+  <button class="btn-export" onclick="exportJSON()">
+    <span>📥</span> Descargar respuestas (JSON)
+  </button>
+  <div class="footer-note">Tus respuestas se guardan automáticamente en este navegador.<br>Usa el botón Guardar del encabezado para hacer un guardado manual.</div>
+</div>
+
+</div><!-- /container -->
+
+<div class="toast" id="toast">✓ Guardado correctamente</div>
+
+<script>
+// ── ARCHETYPE SELECTION (max 2) ──
+document.querySelectorAll('.archetype-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const cb = card.querySelector('input[type="checkbox"]');
+    const selected = document.querySelectorAll('.archetype-card.selected');
+    if (!card.classList.contains('selected') && selected.length >= 2) return;
+    cb.checked = !cb.checked;
+    card.classList.toggle('selected', cb.checked);
+    updateProgress();
+  });
+});
+
+// ── RADIO / CHECKBOX HIGHLIGHT ──
+document.querySelectorAll('.radio-option input, .check-option input').forEach(inp => {
+  inp.addEventListener('change', () => {
+    if (inp.type === 'radio') {
+      document.querySelectorAll(`input[name="${inp.name}"]`).forEach(r => {
+        r.closest('.radio-option')?.classList.toggle('selected', r.checked);
+      });
+    } else {
+      inp.closest('.check-option')?.classList.toggle('selected', inp.checked);
+    }
+    updateProgress();
+  });
+});
+
+// ── RANGE LABELS ──
+function updateRangeLabel(el) {
+  const labelEl = document.getElementById('label_' + el.name);
+  if (labelEl) labelEl.textContent = el.value + ' / 5';
+  updateProgress();
+}
+document.querySelectorAll('input[type="range"]').forEach(r => updateRangeLabel(r));
+
+// ── TOGGLE SECTION ──
+function toggleSection(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = show ? 'flex' : 'none';
+}
+
+// ── COLOR SYNC ──
+function syncColor(picker, textName) {
+  const txt = document.querySelector(`input[name="${textName}"]`);
+  if (txt) txt.value = picker.value;
+}
+function syncColorFromText(txt, pickerName) {
+  const pick = document.querySelector(`input[name="${pickerName}"]`);
+  if (pick && /^#[0-9a-fA-F]{6}$/.test(txt.value)) pick.value = txt.value;
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  const required = document.querySelectorAll('[name="nombre_empresa"], [name="mision"], [name="vision"], [name="mercado"], [name="producto_estrella"], [name="responsable"], [name="email_contacto"]');
+  let filled = 0;
+  required.forEach(el => {
+    if (el.type === 'radio') {
+      if (document.querySelector(`input[name="${el.name}"]:checked`)) filled++;
+    } else if (el.value.trim()) filled++;
+  });
+  const total = document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([name$="_pick"]), textarea').length;
+  const totalFilled = Array.from(document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([name$="_pick"]), textarea')).filter(el => el.value.trim()).length;
+  const pct = Math.min(100, Math.round((totalFilled / total) * 100));
+  document.getElementById('fill').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+}
+document.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', updateProgress));
+updateProgress();
+
+// ── SAVE TO LOCALSTORAGE ──
+function saveProgress() {
+  const data = {};
+  const form = document.getElementById('brief-form');
+  new FormData(form).forEach((v, k) => {
+    if (data[k]) { data[k] = Array.isArray(data[k]) ? [...data[k], v] : [data[k], v]; }
+    else data[k] = v;
+  });
+  // include checkboxes not in FormData
+  form.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    if (!cb.checked && !data[cb.name]) data[cb.name] = data[cb.name] || [];
+  });
+  localStorage.setItem('actuaria_brandbook_brief', JSON.stringify(data));
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ── AUTO-SAVE every 30s ──
+setInterval(saveProgress, 30000);
+
+// ── LOAD FROM LOCALSTORAGE ──
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('actuaria_brandbook_brief');
+  if (!saved) return;
+  try {
+    const data = JSON.parse(saved);
+    Object.entries(data).forEach(([k, v]) => {
+      const vals = Array.isArray(v) ? v : [v];
+      vals.forEach(val => {
+        const els = document.querySelectorAll(`[name="${k}"]`);
+        els.forEach(el => {
+          if (el.type === 'checkbox') { if (el.value === val) { el.checked = true; el.closest('.check-option')?.classList.add('selected'); el.closest('.archetype-card')?.classList.add('selected'); } }
+          else if (el.type === 'radio') { if (el.value === val) { el.checked = true; el.closest('.radio-option')?.classList.add('selected'); } }
+          else el.value = val;
+        });
+      });
+    });
+    // sync range labels
+    document.querySelectorAll('input[type="range"]').forEach(r => updateRangeLabel(r));
+    updateProgress();
+  } catch(e) {}
+});
+
+// ── EXPORT JSON ──
+function exportJSON() {
+  saveProgress();
+  const data = JSON.parse(localStorage.getItem('actuaria_brandbook_brief') || '{}');
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'actuaria-brandbook-brief.json';
+  a.click();
+}
+</script>
+</body>
+</html>
